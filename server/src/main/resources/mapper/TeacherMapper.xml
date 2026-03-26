@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.pcy.mapper.TeacherMapper">
+
+
+    <update id="update" parameterType="com.pcy.entity.Teacher">
+        update teacher
+        <set>
+            <if test="tNickname != null and tNickname !='' ">t_nickname = #{tNickname},</if>
+            <if test="status != null and status !='' ">status = #{status},</if>
+            <if test="tPassword != null and tPassword !='' ">t_password =#{tPassword},</if>
+            <if test="tName != null and tName !='' ">t_name = #{tName},</if>
+            <if test="tPhone != null and tPhone !='' ">t_phone =#{tPhone},</if>
+            <if test="tSex != null and tSex !='' ">t_sex = #{tSex},</if>
+            <if test="tAdvantage != null and tAdvantage !='' ">t_advantage = #{tAdvantage},</if>
+            <if test="tRecord != null and tRecord !='' ">t_record = #{tRecord},</if>
+            <if test="tContent != null and tContent !='' ">t_content = #{tContent},</if>
+            <if test="createTime != null and createTime !='' ">create_time = #{createTime},</if>
+            <if test="tPhoto != null and tPhoto !='' ">t_photo = #{tPhoto}</if>
+        </set>
+        <where>t_id = #{tId}</where>
+    </update>
+</mapper>

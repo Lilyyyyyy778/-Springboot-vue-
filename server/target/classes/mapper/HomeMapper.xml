@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.pcy.mapper.HomeMapper">
+
+    <select id="queryAllTeacher" resultType="com.pcy.entity.Teacher">
+        select * from teacher where status = 1
+    </select>
+
+    <select id="queryExampaper" resultType="com.pcy.entity.Exampaper">
+        select * from exampaper
+    </select>
+
+    <select id="queryUserById" resultType="com.pcy.entity.User">
+        select * from user where user_id = #{userId}
+    </select>
+</mapper>

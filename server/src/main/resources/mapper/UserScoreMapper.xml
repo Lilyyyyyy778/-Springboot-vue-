@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.pcy.mapper.UserScoreMapper">
+
+    <insert id="userInScore" parameterType="com.pcy.entity.UserScore">
+        insert into user_score (user_id,te_id,score,order_number,detail,time)
+        values (#{userId},#{teId},#{score},#{orderNumber},#{detail},#{time});
+    </insert>
+    <select id="pageQuery" resultType="com.pcy.vo.UserCoreVO" parameterType="com.pcy.dto.AdminPageQueryDTO">
+        select us.*,u.name as `name`,t.t_name as `tName` from `user_score` as us
+                          join `user` as u on us.user_id = u.user_id
+                          join teacher as t on us.te_id = t.t_id
+        <where>
+            <if test="name != null and name != ''">
+                and name like concat('%',#{name},'%')
+            </if>
+        </where>
+        order by us.time desc
+    </select>
+    <select id="getById" resultType="com.pcy.vo.UserCoreVO" parameterType="java.lang.Integer">
+        select us.*,u.name as `name`,t.t_name as `tName` from `user_score` as us
+                                                                  join `user` as u on us.user_id = u.user_id
+                                                                  join teacher as t on us.te_id = t.t_id
+        where id = #{id}
+    </select>
+</mapper>

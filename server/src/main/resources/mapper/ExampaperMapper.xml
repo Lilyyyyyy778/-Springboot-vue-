@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.pcy.mapper.ExampaperMapper">
+
+
+    <insert id="exampaperEdit" parameterType="com.pcy.entity.Exampaper">
+        insert into exampaper(exampaper_name,exampaper_myscore,create_time,question_count)values
+            (#{exampaperName},#{exampaperMyscore},#{createTime},#{questionCount})
+    </insert>
+
+    <insert id="insertAnswerDetailWithScore" parameterType="com.pcy.dto.AnswerDetailWithScoreDTO">
+        INSERT INTO examdetails (
+            que_id,
+            user_answer,
+            correct_choice,
+            score,
+            create_time,
+            exampaper_id,
+            user_id
+        ) VALUES (
+                     #{queId},
+                     #{userAnswer},
+                     #{correctChoice},
+                     #{score},
+                     #{createTime},
+                     #{exampaperId},
+                     #{userId}
+                 )
+    </insert>
+
+    <select id="pageQuery" resultType="com.pcy.entity.Exampaper"
+            parameterType="com.pcy.dto.ExampaperPageQueryDTO">
+        select * from exampaper
+        <where>
+            <if test="name != null and name != ''">
+                and exampaper_name like concat('%',#{name},'%')
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <!--    试卷详细查询-->
+    <select id="selectOne" resultType="com.pcy.vo.ExampaperVO" parameterType="java.lang.Integer">
+        SELECT * FROM exampaper WHERE exampaper_id = #{exampaperId}
+    </select>
+
+    <select id="selectList" resultType="com.pcy.vo.QuestionVO" parameterType="java.lang.Integer">
+        SELECT q.*
+        FROM question q
+                 JOIN exam_questions eq ON q.que_id = eq.que_id
+        WHERE eq.exampaper_id = #{exampaperId};
+    </select>
+
+    <select id="findById" resultType="com.pcy.entity.Question" parameterType="java.lang.String">
+        select * from question WHERE que_id = #{queId}
+    </select>
+
+    <select id="getAnswerDetails" resultType="com.pcy.vo.AnswerVO">
+        SELECT
+            q.text,
+            q.choice_a,
+            q.choice_b,
+            q.choice_c,
+            q.choice_d,
+            q.correct_choice,
+            ed.user_answer,
+            ed.score AS defen
+        FROM
+            question q
+                JOIN
+            exam_questions eq ON q.que_id = eq.que_id
+                JOIN
+            examdetails ed ON q.que_id = ed.que_id and ed.exampaper_id = eq.exampaper_id
+        WHERE
+            eq.exampaper_id = #{exampaperId}
+          AND ed.user_id = #{currentId}
+    </select>
+    <select id="getOrNo" resultType="java.lang.Integer">
+        select id from examdetails where exampaper_id = #{exampaperId} and user_id= #{currentId}
+    </select>
+
+
+    <!--    <select id="getExampaper" resultType="com.pcy.vo.ExampaperQuestionVOestionVO" parameterType="java.lang.Integer">-->
+<!--        select e.*, q.* from exampaper e inner join question q on e.exampaper_id = q.exampaper_id-->
+<!--        WHERE e.exampaper_id = #{exampaperId}-->
+<!--    </select>-->
+</mapper>
+
+

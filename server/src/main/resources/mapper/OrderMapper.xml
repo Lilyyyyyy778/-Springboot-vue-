@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.pcy.mapper.OrderMapper">
+
+    <insert id="save" parameterType="com.pcy.dto.TeacherOrderDTO">
+        insert into teacher_order (order_number,t_id,user_id,time_yuyue,yue_status,insert_time)
+        values (#{orderNumber},#{teacherId},#{userId},#{timeYuyue},#{yueStatus},#{insertTime})
+    </insert>
+
+<!--    修改订单状态-->
+    <update id="updateStatus" parameterType="com.pcy.dto.UpdateStatusDTO">
+        update teacher_order set yue_status = #{yueStatus} ,audit_opinion = #{auditOpinion} where order_number = #{orderNumber}
+    </update>
+
+    <!--    咨询师端分页查询-->
+    <select id="pageQuery" resultType="com.pcy.vo.OrderPageQueryVO"
+            parameterType="com.pcy.dto.OrderPageQueryDTO">
+        SELECT
+            u.user_id as user_id,
+            u.name as username,
+            u.phone as userPhone,
+            u.id_number,
+            t.order_number,
+            t.time_yuyue,
+            t.yue_status,
+            t.audit_opinion -- 假设订单表中有这个字段代表预约日期
+        FROM
+            teacher_order t
+                JOIN `user` u ON u.user_id = t.user_id -- 假设orders表中用student_id表示预约的学生
+        WHERE
+            t.t_id = #{teacherId}
+    </select>
+
+    <select id="selectMyOrder" resultType="com.pcy.vo.UserMyOrderVO" parameterType="int">
+        select tr.order_number,tr.time_yuyue,tr.audit_opinion,tr.yue_status,t.t_name as teacher_name,tr.t_id from teacher_order tr
+                                                                                              JOIN teacher t
+                                                                                                   ON t.t_id = tr.t_id
+        where user_id = #{userId}
+    </select>
+</mapper>

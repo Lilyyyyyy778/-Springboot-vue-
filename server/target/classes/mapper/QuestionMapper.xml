@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.pcy.mapper.QuestionMapper">
+
+
+    <insert id="inquestion" parameterType="com.pcy.entity.Question">
+        insert into question (
+        <if test="text != null and text.trim() != ''">text,</if>
+        <if test="choiceA != null and choiceA.trim() != ''">choice_a,</if>
+        <if test="choiceB != null and choiceB.trim() != ''">choice_b,</if>
+        <if test="choiceC != null and choiceC.trim() != ''">choice_c,</if>
+        <if test="choiceD != null and choiceD.trim() != ''">choice_d,</if>
+        <if test="correctChoice != null and correctChoice.trim() != ''">correct_choice,</if>
+        <if test="createTime != null">create_time,</if>
+        <if test="createUser != null and createUser != ''">create_user,</if>
+        <if test="score != null">score</if>
+        ) values (
+        <if test="text != null and text.trim() != ''">#{text},</if>
+        <if test="choiceA != null and choiceA.trim() != ''">#{choiceA},</if>
+        <if test="choiceB != null and choiceB.trim() != ''">#{choiceB},</if>
+        <if test="choiceC != null and choiceC.trim() != ''">#{choiceC},</if>
+        <if test="choiceD != null and choiceD.trim() != ''">#{choiceD},</if>
+        <if test="correctChoice != null and correctChoice.trim() != ''">#{correctChoice},</if>
+        <if test="createTime != null">#{createTime},</if>
+        <if test="createUser != null and createUser!= ''">#{createUser},</if>
+        <if test="score != null">#{score}</if>
+        )
+    </insert>
+
+    <select id="pageQuery" resultType="com.pcy.entity.Question"
+            parameterType="com.pcy.dto.QuestionPageQueryDTO">
+        select * from question
+        <where>
+            <if test="text != null and text != ''">
+                and text like concat('%',#{text},'%')
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+
+<!--    <update id="setExampaperId">-->
+<!--        UPDATE question-->
+<!--        <set>-->
+<!--            exampaper_id = #{maxid}-->
+<!--        </set>-->
+<!--        <where>-->
+<!--            que_id IN-->
+<!--            <foreach collection="ids" item="id" open="(" separator="," close=")">-->
+<!--                #{id}-->
+<!--            </foreach>-->
+<!--        </where>-->
+<!--    </update>-->
+
+    <insert id="setExampaperId">
+        INSERT INTO exam_questions (que_id, exampaper_id)
+        VALUES
+        <foreach collection="ids" item="id" index="index" separator=",">
+            (#{id}, #{maxid})
+        </foreach>
+    </insert>
+
+</mapper>

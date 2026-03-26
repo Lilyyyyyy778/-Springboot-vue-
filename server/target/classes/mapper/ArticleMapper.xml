@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.pcy.mapper.ArticleMapper">
+
+    <insert id="addArticle" parameterType="com.pcy.entity.Article">
+        insert into article (article_title, text,publisher_id,publish_time) VALUES
+            (#{articleTitle},#{text},#{publisherId},now());
+    </insert>
+    <delete id="deleteArticle" parameterType="int">
+        delete from article where article_id = #{articleId};
+    </delete>
+    <select id="pageQuery" resultType="com.pcy.entity.Article" parameterType="com.pcy.dto.AdminPageQueryDTO">
+        select * from `article`
+        <where>
+            <if test="name != null and name != ''">
+                and `article_title` like concat('%',#{name},'%')
+            </if>
+        </where>
+        order by publish_time desc
+    </select>
+</mapper>
